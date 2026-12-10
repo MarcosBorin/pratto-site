@@ -8,13 +8,13 @@
       name="description"
       content="Registre cada visita, descubra restaurantes em São Paulo e siga os seus amigos. Em breve na App Store e no Google Play."
     />
-    <meta name="theme-color" content="#efeadf" />
+    <meta name="theme-color" content="#ffffdf" />
     <link rel="icon" href="/icone.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icone-180.png" />
     <style>      :root {
-        --fundo: #efeadf;
-        --verde: #123a2c;
-        --texto: #15181c;
+        --fundo: #ffffdf;
+        --vinho: #83201f;
+        --texto: #1c0f08;
         --sem-serifa: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         --e1: 8px;
         --e2: 16px;
@@ -47,7 +47,7 @@
         -webkit-tap-highlight-color: transparent;
       }
       a:focus-visible {
-        outline: 2px solid var(--verde);
+        outline: 2px solid var(--vinho);
         outline-offset: 4px;
         border-radius: 4px;
       }
@@ -99,7 +99,7 @@
       .heroi h1 {
         max-inline-size: 14ch;
         margin: 0 0 var(--e4);
-        color: var(--verde);
+        color: var(--vinho);
         font-size: clamp(38px, 5.2vw, 72px);
         font-weight: 700;
         line-height: 1.05;
@@ -145,7 +145,7 @@
         height: 0;
         margin: 0;
         border: 0;
-        border-top: 2px solid var(--verde);
+        border-top: 2px solid var(--vinho);
       }
       .logo-no-texto {
         display: inline-block;
@@ -159,7 +159,7 @@
       }
       .bem-vindo h2 {
         margin: -0.15em 0 calc(var(--distancia) - 0.15em);
-        color: var(--verde);
+        color: var(--vinho);
         font-size: clamp(32px, 4.2vw, 56px);
         font-weight: 700;
         line-height: 1.1;
@@ -211,7 +211,7 @@
       }
       .pe {
         padding: calc(var(--distancia) - 4px) 0 calc(var(--margem-da-pagina) - 2.5px);
-        border-top: 2px solid var(--verde);
+        border-top: 2px solid var(--vinho);
         text-align: center;
       }
       .pe-links {
@@ -265,7 +265,7 @@
             calc(50% + var(--pratinho) / 2)
             calc(50% + (var(--prato) - var(--altura-do-conjunto) + var(--pratinho) * 1.73205) / 2) /
             calc(var(--pratinho) * 2) auto,
-          var(--verde);
+          var(--fundo);
         transition: opacity 0.3s ease;
       }
       .baixar.aberta {
@@ -278,10 +278,10 @@
           inset: 0;
           z-index: -1;
           background: linear-gradient(
-            var(--verde),
-            rgba(18, 58, 44, 0) 72px,
-            rgba(18, 58, 44, 0) calc(100% - 72px),
-            var(--verde)
+            var(--fundo),
+            rgba(255, 255, 223, 0) 72px,
+            rgba(255, 255, 223, 0) calc(100% - 72px),
+            var(--fundo)
           );
         }
       }
@@ -293,9 +293,6 @@
         .baixar {
           transition: none;
         }
-      }
-      .baixar a:focus-visible {
-        outline-color: var(--fundo);
       }
       .baixar .logo-grande {
         position: relative;
@@ -337,9 +334,6 @@
       }
       body.travada {
         overflow: hidden;
-      }
-      html:has(body.travada) {
-        background: var(--verde);
       }
       @media (max-width: 860px) {
         :root {
@@ -478,7 +472,7 @@
     <div class="pagina">
       <header class="topo">
         <a class="logo" href="/" aria-label="Pratto, início">
-          <img src="/imagens/logo-verde-justo.svg" alt="Pratto" width="130" height="32" />
+          <img src="/imagens/logo-vinho-justo.svg" alt="Pratto" width="130" height="32" />
         </a>
         <nav class="menu" aria-label="Principal">
           <a href="/">HOME</a>
@@ -504,7 +498,7 @@
         <hr class="fio" />
 
         <section class="bem-vindo">
-          <h2>Bem-vindo ao <img class="logo-no-texto" src="/imagens/logo-verde-justo.svg" alt="Pratto" /></h2>
+          <h2>Bem-vindo ao <img class="logo-no-texto" src="/imagens/logo-vinho-justo.svg" alt="Pratto" /></h2>
 
           <div class="vantagem">
             <p><span class="rotulo">Registre</span> cada visita, com a nota em pratos, a review e as fotos.</p>
@@ -575,7 +569,7 @@
 
     <div class="baixar" id="pagina-de-baixar" aria-hidden="true">
       <div class="logo-grande">
-        <img src="/imagens/logo-vertical-creme.svg" alt="Pratto" width="260" height="223" />
+        <img src="/imagens/logo-vertical-vinho.svg" alt="Pratto" width="260" height="223" />
         <a class="no-prato" href="/" aria-label="Voltar ao início"></a>
         <a class="no-nome" href="/" tabindex="-1" aria-hidden="true"></a>
       </div>
@@ -584,14 +578,12 @@
     </div>
 
     <script>      const paginaDeBaixar = document.getElementById('pagina-de-baixar');
-      const corDoNavegador = document.querySelector('meta[name="theme-color"]');
       const mostrar = () => {
         const aberta = location.hash === '#baixar';
         paginaDeBaixar.classList.remove('saindo');
         paginaDeBaixar.classList.toggle('aberta', aberta);
         paginaDeBaixar.setAttribute('aria-hidden', String(!aberta));
         document.body.classList.toggle('travada', aberta);
-        corDoNavegador.content = aberta ? '#123a2c' : '#efeadf';
       };
       addEventListener('hashchange', mostrar);
       mostrar();
@@ -599,7 +591,6 @@
       const sair = () => {
         if (paginaDeBaixar.classList.contains('saindo')) return;
         paginaDeBaixar.classList.add('saindo');
-        corDoNavegador.content = '#efeadf';
         setTimeout(() => {
           history.pushState(null, '', location.pathname);
           mostrar();
